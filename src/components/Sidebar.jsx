@@ -1,5 +1,4 @@
-
-import { useState } from 'react';
+import { useState } from "react";
 
 import {
   Modal,
@@ -7,8 +6,9 @@ import {
   Text,
   TouchableWithoutFeedback,
   View,
-} from 'react-native';
+} from "react-native";
 
+//icone pour sideBar (Menu = Hamburger menu / X = Cross icon)
 import {
   GraduationCap,
   House,
@@ -18,12 +18,11 @@ import {
   Phone,
   ThumbsUp,
   X,
-} from 'lucide-react-native';
+} from "lucide-react-native";
 
-import { router } from 'expo-router';
+import { router } from "expo-router";
 
 const Sidebar = () => {
-
   const [toggled, setToggled] = useState(false);
 
   const closeSidebar = () => {
@@ -36,21 +35,18 @@ const Sidebar = () => {
   };
 
   const menuItems = [
-    { title: 'Accueil', icon: House, path: '/' },
-    { title: 'Oeuvres', icon: Image, path: '/oeuvres' },
-    { title: 'Artistes', icon: GraduationCap, path: '/allArtists' },
-    { title: 'Best Deals', icon: ThumbsUp, path: '/bestDeals' },
-    { title: 'Concept', icon: Info, path: '/concept' },
-    { title: 'Contact', icon: Phone, path: '/contact' },
+    { title: "Accueil", icon: House, path: "/" },
+    { title: "Oeuvres", icon: Image, path: "/oeuvres" },
+    { title: "Artistes", icon: GraduationCap, path: "/allArtists" },
+    { title: "Best Deals", icon: ThumbsUp, path: "/bestDeals" },
+    { title: "Concept", icon: Info, path: "/concept" },
+    { title: "Contact", icon: Phone, path: "/contact" },
   ];
 
   return (
     <>
-      {/* Hamburger / Close button */}
-      <Pressable
-        onPress={() => setToggled(!toggled)}
-        className="p-2"
-      >
+      {/* Hamburger / Close button: When we click on the menu toggle = true and it becomes a cross*/}
+      <Pressable onPress={() => setToggled(!toggled)} className="p-2">
         {toggled ? (
           <X size={28} color="#222222" />
         ) : (
@@ -66,47 +62,30 @@ const Sidebar = () => {
         onRequestClose={closeSidebar}
       >
         <View className="flex-1 flex-row">
-
           {/* Sidebar content */}
           <View className="h-full w-[70%] bg-[#ededed] pt-16">
-
-            {/* Close button */}
-            <View className="mb-8 flex-row justify-end px-5">
-              <Pressable onPress={closeSidebar}>
-                <X size={28} color="#222222" />
-              </Pressable>
-            </View>
-
             {/* Navigation items */}
-            {menuItems.map((item) => {
-              const Icon = item.icon;
+            {menuItems.map((e) => {
+              const Icon = e.icon; //React allows to render a component through a variable IF that the variable starts with an uppercase letter
 
               return (
                 <Pressable
-                  key={item.title}
-                  onPress={() => navigateTo(item.path)}
+                  key={e.title}
+                  onPress={() => navigateTo(e.path)}
                   className="flex-row items-center px-6 py-4"
                 >
-                  <Icon
-                    size={23}
-                    color="#333333"
-                    strokeWidth={1.8}
-                  />
+                  <Icon size={23} color="#333333" strokeWidth={1.8} />
 
-                  <Text className="ml-5 text-lg text-gray-800">
-                    {item.title}
-                  </Text>
+                  <Text className="ml-5 text-lg text-gray-800">{e.title}</Text>
                 </Pressable>
               );
             })}
-
           </View>
 
-          {/* Backdrop */}
+          {/* It handles clicks outside the sidebar without providing any visual feedback  */}
           <TouchableWithoutFeedback onPress={closeSidebar}>
             <View className="flex-1 bg-black/40" />
           </TouchableWithoutFeedback>
-
         </View>
       </Modal>
     </>
