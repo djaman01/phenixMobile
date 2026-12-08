@@ -7,6 +7,8 @@ import TheHeader from "../components/TheHeader";
 
 import NewArticles from "../components/NewArticles";
 
+import ScrollPage from "../components/ScrollPage";
+
 export default function HomeScreen() {
   return (
     //flex-1 = this parent container will tale all available screen space
@@ -36,8 +38,8 @@ export default function HomeScreen() {
           </Text>
 
           {/* Artwork carousel */}
-          <View className="mx-5 mt-10 h-64 items-center justify-center rounded-2xl bg-gray-100">
-            <Text className="text-gray-500">Artwork carousel coming soon</Text>
+          <View className="mb-6">
+            <ScrollPage />
           </View>
         </View>
 
