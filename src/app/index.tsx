@@ -20,14 +20,14 @@ export default function HomeScreen() {
         </View>
 
         {/* Main Heading */}
-        <View className="mx-5 mb-24 mt-10 items-center">
+        <View className="mx-5 mb-4 mt-14 items-center">
           <Text className="text-center text-[30px] text-[#dd2630]">
             Vente d'oeuvres d'art
           </Text>
         </View>
 
         {/* Monthly selection */}
-        <View className="mb-4 items-center">
+        <View className="mb-4 mt-14 items-center">
           <Text className="mb-3 text-center text-[27px] font-bold text-[#D75B26]">
             Sélection du Mois
           </Text>

@@ -1,112 +1,111 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 
-import { ActivityIndicator, Image, Text, View } from "react-native";
+import RangeGrid from "./RangeGrid";
 
 const NewArticles = () => {
   const API_BASE_URL = process.env.EXPO_PUBLIC_API;
 
-  const [articles, setArticles] = useState([]);
+  const [articleObject, setArticleObject] = useState([]);
+  const [filteredArticles, setFilteredArticles] = useState([]);
+  const [isFiltering, setIsFiltering] = useState(false);
+
+  const [prixMin, setPrixMin] = useState("");
+  const [prixMax, setPrixMax] = useState("");
+  const [style, setStyle] = useState("");
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const articlesToDisplay = isFiltering ? filteredArticles : articleObject;
+
+  const handlePrixMin = (value) => {
+    setPrixMin(value);
+  };
+
+  const handlePrixMax = (value) => {
+    setPrixMax(value);
+  };
+
+  const handleStyle = (value) => {
+    setStyle(value);
+  };
 
   useEffect(() => {
     const fetchHomeArticles = async () => {
       try {
-        //prettier-ignore
-        const response = await axios.get(`${API_BASE_URL}/homeArticles?limit=20`);
+        const response = await axios.get(
+          `${API_BASE_URL}/homeArticles?limit=20`,
+        );
+
         console.log("Last 20 articles fetched", response.data);
-        setArticles(response.data);
+        setArticleObject(response.data);
       } catch (error) {
         console.error(
           error.response
-            ? `${error.response.status}: ${error.response.data.message}` // Server-side error
-            : `Error: ${error.message}`, // Client-side error
+            ? `${error.response.status}: ${error.response.data.message}`
+            : `Error: ${error.message}`,
         );
-        setError("An error occurred while fetching data"); // Set the error message in case of failure
+
+        setError("An error occurred while fetching data");
       } finally {
-        setLoading(false); //Après avoir fecth les données setLoading devient false pour afficher les tableaux au lieu du spinner
+        setLoading(false);
       }
     };
 
     fetchHomeArticles();
   }, [API_BASE_URL]);
 
-  //ActivityIndicator est un spinner de react native
-  if (loading) {
-    return (
-      <View className="items-center py-10">
-        <ActivityIndicator size="large" color="#FA7A35" />
-      </View>
-    );
-  }
+  // Apply filters
+  const handleFilter = () => {
+    const minPrice = prixMin
+      ? parseFloat(prixMin.replace(/\s+/g, ""))
+      : -Infinity;
 
-  if (error) {
-    return <Text className="py-10 text-center text-red-500">{error}</Text>;
-  }
+    const maxPrice = prixMax
+      ? parseFloat(prixMax.replace(/\s+/g, ""))
+      : Infinity;
+
+    const filtered = articleObject.filter((e) => {
+      const filterByPrice = e.prix >= minPrice && e.prix <= maxPrice;
+
+      const filterByStyle = !style || e.style === style;
+
+      return filterByPrice && filterByStyle;
+    });
+
+    const sortedFiltered = [...filtered].sort((a, b) => a.prix - b.prix);
+
+    setFilteredArticles(sortedFiltered);
+    setIsFiltering(true);
+  };
+
+  // Reset filters
+  const handleReset = () => {
+    setPrixMin("");
+    setPrixMax("");
+    setStyle("");
+    setFilteredArticles([]);
+    setIsFiltering(false);
+  };
 
   return (
-    <View className="mt-8 px-4">
-      <Text className="mb-3 text-center text-[27px] font-bold text-[#D75B26]">
-        Les 20 Nouvelles oeuvres
-      </Text>
-
-      <Text className="mb-8 text-center text-xl text-gray-800">
-        Découvrez nos nouvelles oeuvres
-      </Text>
-
-      {articles.length === 0 ? (
-        <Text className="py-10 text-center text-gray-500">
-          Aucune oeuvre disponible
-        </Text>
-      ) : (
-        <View className="flex-row flex-wrap justify-between">
-          {articles.map((e) => (
-            <View
-              key={e._id}
-              className="mb-6 w-[48%] overflow-hidden rounded-lg border border-gray-300"
-            >
-              <Image
-                source={{ uri: e.imageCard }} //Ecriture de react native
-                accessibilityLabel={e.auteur} //C'est comme la property alt de React
-                className="h-52 w-full"
-                resizeMode="cover"
-              />
-
-              <View className="h-[163px] items-center justify-between px-3 py-3">
-                <Text className="text-center text-xl font-bold text-[#2660cb]">
-                  {e.type}
-                </Text>
-
-                <View className="h-[1px] w-1/2 bg-gray-300" />
-
-                <Text className="text-center text-xl leading-tight text-gray-800">
-                  {e.infoArticle}
-                </Text>
-
-                <View className="h-[1px] w-1/2 bg-gray-300" />
-
-                <Text className="text-center text-xl leading-tight text-[#ce0e18]">
-                  {e.auteur}
-                </Text>
-
-                <View className="h-[1px] w-1/2 bg-gray-300" />
-
-                <Text className="text-center text-xl text-[#027254]">
-                  {e.priceStatus === "sold"
-                    ? "Vendu"
-                    : e.priceStatus === "onRequest"
-                      ? "Prix sur demande"
-                      : typeof e.prix === "number"
-                        ? `${e.prix} Dhs`
-                        : ""}
-                </Text>
-              </View>
-            </View>
-          ))}
-        </View>
-      )}
-    </View>
+    <RangeGrid
+      title="Les 20 Nouvelles oeuvres"
+      subtitle="Utilisez le filtre pour découvrir les oeuvres adaptées à votre budget"
+      articles={articlesToDisplay}
+      prixMin={prixMin}
+      prixMax={prixMax}
+      style={style}
+      handlePrixMin={handlePrixMin}
+      handlePrixMax={handlePrixMax}
+      handleStyle={handleStyle}
+      handleFilter={handleFilter}
+      handleReset={handleReset}
+      showReset={isFiltering}
+      error={error}
+      loading={loading}
+    />
   );
 };
 
