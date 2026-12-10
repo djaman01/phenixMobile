@@ -42,7 +42,7 @@ const RangeGrid = ({
 
       {/* Filters */}
       <View className="items-center">
-        {/* Style filter */}
+        {/* style filter: i do the condition to make it disappear for the Artist page, where i want only price filters */}
         {handleStyle && (
           <View className="mb-3 w-[70%] overflow-hidden rounded-full border border-gray-400">
             <Picker
@@ -60,12 +60,12 @@ const RangeGrid = ({
           </View>
         )}
 
-        {/* Prix Min */}
+        {/* Prix Min: the Search icon is inside the view like the TextInput, and we draw the View border in gray, so no need for absolute positioning */}
         <View className="mb-3 w-[70%] flex-row items-center rounded-full border border-gray-400 px-4">
           <Search size={18} color="black" />
 
           <TextInput
-            className="flex-1 py-3 pl-3"
+            className="min-w-0 flex-1 bg-transparent py-3 pl-3"
             placeholder="Prix minimum"
             value={prixMin}
             onChangeText={handlePrixMin}
@@ -78,7 +78,7 @@ const RangeGrid = ({
           <Search size={18} color="black" />
 
           <TextInput
-            className="flex-1 py-3 pl-3"
+            className="min-w-0 flex-1 bg-transparent py-3 pl-3"
             placeholder="Prix maximum"
             value={prixMax}
             onChangeText={handlePrixMax}

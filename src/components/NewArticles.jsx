@@ -19,6 +19,7 @@ const NewArticles = () => {
 
   const articlesToDisplay = isFiltering ? filteredArticles : articleObject;
 
+  //In React Native, when we use onChangeText in an input (see RangeGrid.jsx), we can use teh value directly because it receive a string not an event like in onChange
   const handlePrixMin = (value) => {
     setPrixMin(value);
   };
